@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "TaskFlow Solutions API",
+    "description": "Coleccion para probar el CRUD y los filtros de la API de tareas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Listar tareas",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/tareas", "host": ["{{baseUrl}}"], "path": ["api", "tareas"] }
+      }
+    },
+    {
+      "name": "Listar tareas (filtros)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tareas?estado=pendiente&prioridad=alta&usuarioAsignadoId=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tareas"],
+          "query": [
+            { "key": "estado", "value": "pendiente" },
+            { "key": "prioridad", "value": "alta" },
+            { "key": "usuarioAsignadoId", "value": "1" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtener tarea por id",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/tareas/1", "host": ["{{baseUrl}}"], "path": ["api", "tareas", "1"] }
+      }
+    },
+    {
+      "name": "Crear tarea",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Revisar pull request\",\n  \"descripcion\": \"Revisar el PR #42 del modulo de login\",\n  \"prioridad\": \"alta\",\n  \"estado\": \"pendiente\",\n  \"usuarioAsignadoId\": 2\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/tareas", "host": ["{{baseUrl}}"], "path": ["api", "tareas"] }
+      }
+    },
+    {
+      "name": "Actualizar tarea",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Revisar pull request (actualizado)\",\n  \"prioridad\": \"media\",\n  \"estado\": \"en_progreso\",\n  \"usuarioAsignadoId\": 2\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/tareas/1", "host": ["{{baseUrl}}"], "path": ["api", "tareas", "1"] }
+      }
+    },
+    {
+      "name": "Eliminar tarea",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/tareas/1", "host": ["{{baseUrl}}"], "path": ["api", "tareas", "1"] }
+      }
+    }
+  ]
+}
